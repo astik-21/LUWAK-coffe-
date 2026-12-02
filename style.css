@@ -1,0 +1,269 @@
+:root {
+  --dark: #2b1a12;
+  --brown: #6f4e37;
+  --caramel: #c68b59;
+  --cream: #f6ede3;
+  --white: #fffaf4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Шапка */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: var(--dark);
+  color: var(--white);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--caramel);
+  font-weight: 400;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--caramel);
+  border-color: var(--caramel);
+}
+
+/* Баннер */
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--dark), var(--brown));
+}
+
+.banner h4 {
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--caramel);
+}
+
+.banner h1 {
+  margin: 12px 0 20px;
+  font-size: 56px;
+  letter-spacing: 3px;
+}
+
+.banner p {
+  max-width: 560px;
+  margin-bottom: 30px;
+}
+
+/* Кнопки */
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: var(--caramel);
+  color: var(--dark);
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.button.small {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* О кофейне */
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h3 {
+  margin-bottom: 16px;
+  font-size: 32px;
+  color: var(--brown);
+}
+
+.about-text p + p {
+  margin-top: 12px;
+}
+
+.about-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--brown);
+  font-size: 110px;
+}
+
+/* Каталог */
+.catalog {
+  padding: 60px 20px 80px;
+  background: var(--white);
+}
+
+.catalog h2,
+.contacts h2 {
+  margin-bottom: 40px;
+  text-align: center;
+  font-size: 36px;
+  color: var(--brown);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cream);
+  box-shadow: 0 4px 14px rgba(43, 26, 18, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(43, 26, 18, 0.2);
+}
+
+.card-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  background: linear-gradient(135deg, var(--brown), var(--caramel));
+  font-size: 64px;
+}
+
+.card h3 {
+  padding: 16px 20px 0;
+  font-size: 20px;
+}
+
+.card p {
+  flex: 1;
+  padding: 8px 20px 16px;
+  font-size: 15px;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+/* Контакты */
+.contacts {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+/* Подвал */
+.footer {
+  padding: 24px 20px;
+  text-align: center;
+  background: var(--dark);
+  color: var(--white);
+}
+
+/* Телефоны */
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .menu {
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  .banner h1 {
+    font-size: 38px;
+  }
+
+  .about {
+    flex-direction: column;
+    padding: 50px 20px;
+  }
+}
